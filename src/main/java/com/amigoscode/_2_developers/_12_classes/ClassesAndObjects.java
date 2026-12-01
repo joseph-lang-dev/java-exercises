@@ -13,16 +13,49 @@ public class ClassesAndObjects {
     // TODO: 1 - Create a static inner class called Person with:
     //  - A private String field 'name'
     //  - A private int field 'age'
+    static class Person {
+        private String name;
+        private int age;
+
+        public Person (String name, int age) {
+            this.name = name;
+            this.age = age;
+        }
+
+        public Person () {
+            this("Unknown", 0);
+        }
+
+        @Override
+        public String toString() {
+            return "Person{name=" + "'" + name + "'"+  ", age=" + age + "}";
+        }
+
+
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || getClass() != o.getClass()) return false;
+            Person person = (Person) o;
+            return Objects.equals(name, person.name) && person.age == age;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(name, age);
+        }
+    }
 
 
     // TODO: 2 - Add a constructor to Person that takes String name and int age,
     //  and assigns them to the fields.
 
 
+
     // TODO: 3 - Add a no-args constructor to Person that sets name to "Unknown"
     //  and age to 0. Use constructor chaining — call the other constructor
     //  using this("Unknown", 0) instead of setting fields directly.
     //  (See TODO 7 for more on constructor chaining.)
+
 
 
     // TODO: 4 - Add a toString() method to Person that returns:
@@ -47,6 +80,21 @@ public class ClassesAndObjects {
         //  Test equals(): compare person1 with person3 (should be true),
         //  and person1 with person2 (should be false).
         //  Print the comparison results.
+        Person person1 = new Person("Bob", 30);
+        Person person2 = new Person();
+        Person person3 = new Person("Bob", 30);
+
+        System.out.println("Person 1: " + person1.toString());
+        System.out.println("Person 2: " + person2.toString());
+        System.out.println("Person 3: " + person3.toString());
+
+        System.out.println("Person 1 == Person 3: " + person1.equals(person3));
+        System.out.println("Person 1 == Person 2: " + person1.equals(person2));
+
+
+
+
+
 
 
         // TODO: 7 - Demonstrate constructor chaining with this():
@@ -55,6 +103,17 @@ public class ClassesAndObjects {
         //  it avoids duplicating initialization logic.
         //  The no-args constructor you created in TODO 3 already demonstrates this.
         //  Print: "No-args person: " + the no-args person to show the defaults.
+
+        /*
+
+        The this(...) inside a constructor allows it to run another constructor in the same class to apply those arguments to the object.
+
+        Without chaining we would have to update every constructor that takes in those parameters.
+        */
+
+        System.out.println("No-args person: " + person2.toString());
+
+
 
     }
 }
