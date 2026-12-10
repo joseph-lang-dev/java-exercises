@@ -24,6 +24,13 @@ import java.util.List;
 //   - A default method: void printReceipt(double amount) that prints:
 //     "Receipt: $<amount> paid via <getPaymentMethod()>"
 //     Default methods provide a body in the interface itself.
+    interface Payment {
+        boolean processPayment(double amount);
+        String getPaymentMethod();
+        default void printReceipt(double amount) {
+            System.out.println(String.format("Receipt: $%.2f paid via %s", amount, getPaymentMethod()));
+        }
+    }
 
 
 // TODO: 2 - Create a CreditCardPayment class that implements Payment.
@@ -33,6 +40,23 @@ import java.util.List;
 //     "Processing credit card payment of $<amount> with card <cardNumber>"
 //     and return true
 //   - Implement getPaymentMethod() to return "Credit Card"
+    class CreditCardPayment implements Payment {
+        private String cardNumber;
+
+        public CreditCardPayment(String cardNumber) {
+            this.cardNumber = cardNumber;
+        }
+
+        @Override
+        public boolean processPayment(double amount) {
+            System.out.println(String.format("Processing credit card payment of $%.2f with card %s", amount, cardNumber));
+            return true;
+        }
+        @Override
+        public String getPaymentMethod() {
+            return "Credit Card";
+        }
+}
 
 
 // TODO: 3 - Create a PayPalPayment class that implements Payment.
@@ -43,6 +67,24 @@ import java.util.List;
 //     and return true
 //   - Implement getPaymentMethod() to return "PayPal"
 
+    class PayPalPayment implements Payment {
+        private String email;
+
+        PayPalPayment(String email) {
+            this.email = email;
+        }
+        @Override
+        public boolean processPayment(double amount) {
+            System.out.println(String.format("Processing PayPal payment of $%.2f from %s", amount, email));
+            return true;
+        }
+        @Override
+        public String getPaymentMethod() {
+            return "PayPal";
+        }
+    }
+
+
 
 // TODO: 4 - Create a BankTransferPayment class that implements Payment.
 //   - Add a private field: bankAccountId (String)
@@ -51,12 +93,36 @@ import java.util.List;
 //     "Processing bank transfer of $<amount> from account <bankAccountId>"
 //     and return true
 //   - Implement getPaymentMethod() to return "Bank Transfer"
+    class BankTransferPayment implements Payment {
+        private String bankAccountId;
+
+        public BankTransferPayment(String bankAccountId) {
+            this.bankAccountId = bankAccountId;
+        }
+        @Override
+        public boolean processPayment(double amount) {
+            System.out.println(String.format("Processing bank transfer of $%.2f from account %s", amount, bankAccountId));
+            return true;
+        }
+        @Override
+        public String getPaymentMethod() {
+            return "Bank Transfer";
+        }
+}
 
 
 // TODO: 5 - Create a PaymentProcessor class with a method:
 //   void processAllPayments(List<Payment> payments, double amount)
 //   Iterate over the list and call processPayment(amount) on each.
 //   After each payment, call printReceipt(amount).
+class PaymentProcessor {
+        public void processAllPayments(List<Payment> payments, double amount) {
+            for (Payment payment: payments) {
+                payment.processPayment(amount);
+                payment.printReceipt(amount);
+            }
+        }
+}
 
 
 class PaymentDemo {
@@ -64,6 +130,13 @@ class PaymentDemo {
         // TODO: 6 - Create a List<Payment> containing one of each payment type:
         //   CreditCardPayment, PayPalPayment, BankTransferPayment.
         //   Then create a PaymentProcessor and call processAllPayments().
+        List<Payment> payments = new ArrayList<>();
+        payments.add(new CreditCardPayment("1234567812341234"));
+        payments.add(new PayPalPayment("bob@gmail.com"));
+        payments.add(new BankTransferPayment("fjd91HJ932jkdjskmnc12"));
+
+        PaymentProcessor paymentProcessor = new PaymentProcessor();
+        paymentProcessor.processAllPayments(payments, 20);
 
 
         // TODO: 7 - Demonstrate runtime polymorphism:
@@ -75,6 +148,12 @@ class PaymentDemo {
         //     payment.processPayment(100.0);
         //     payment = new PayPalPayment("user@email.com");
         //     payment.processPayment(200.0);
+
+        Payment payment = new BankTransferPayment("djkfjdsk1230skdmfnc");
+        payment.processPayment(20.0);
+        payment = new CreditCardPayment("1234123412341234");
+        payment.processPayment(100.0);
+
 
     }
 }
