@@ -1,8 +1,10 @@
 package com.amigoscode._5_generics._4_genericmethods;
 
+import java.sql.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Exercise: Generic Methods
@@ -18,26 +20,60 @@ public class GenericMethods {
     // TODO: 1 - Create a static generic method: <T> void printArray(T[] array)
     //  It should print each element of the array on the same line separated
     //  by spaces, then print a newline at the end.
+    static <T> void printArray(T[] array) {
+        String res = "";
+        for (T item: array) {
+            res = res + item + " ";
+        }
+        System.out.println(res);
+        System.out.println();
+    }
 
 
     // TODO: 2 - Create a static generic method: <T> T getFirst(List<T> list)
     //  It should return the first element of the list.
     //  If the list is empty, return null.
+    static <T> T getFirst(List<T> list) {
+        if (list.size() == 0) return null;
+        return list.get(0);
+    }
+
 
 
     // TODO: 3 - Create a static generic method: <T> T getLast(List<T> list)
     //  It should return the last element of the list.
     //  If the list is empty, return null.
+    static <T> T getLast(List<T> list) {
+        if (list.size() == 0) return null;
+        return list.get(list.size() - 1);
+    }
 
 
     // TODO: 4 - Create a static generic method: <T> List<T> filterNulls(List<T> list)
     //  It should return a new list containing only the non-null elements
     //  from the original list. Do not modify the original list.
+    static <T> List<T> filterNulls(List<T> list) {
+        List<T> res = new ArrayList<>();
+
+        for (T item: list) {
+            if (item != null) {
+                res.add(item);
+            }
+        }
+
+        return res;
+    }
 
 
     // TODO: 5 - Create a static generic method: <T> boolean contains(T[] array, T target)
     //  It should return true if the target is found in the array.
     //  Use the equals() method for comparison (handle null target).
+    static <T> boolean contains(T[] array, T target) {
+        for (T item: array) {
+            if (Objects.equals(item, target)) return true;
+        }
+        return false;
+    }
 
 
     public static void main(String[] args) {
@@ -47,12 +83,23 @@ public class GenericMethods {
         //  (b) getFirst and getLast with a List<String> of names
         //  (c) filterNulls with a list that contains some null values
         //  (d) contains to search for an element in an array
+        printArray(new String[] {"Hi", "Bye", "Hello"});
+        printArray(new Integer[] {1,2,3});
+        System.out.println(getFirst(new ArrayList<>(List.of("Bob", "John", "Bill"))));
+        System.out.println(getLast(new ArrayList<>(List.of("Smith", "Jones", "Miller"))));
+        System.out.println(filterNulls(new ArrayList<>(Arrays.asList(1,2,null,3,4,null,5))));
+        System.out.println(contains(new Integer [] {1,2,3,4,5}, 3));
 
 
         // TODO: 7 - Demonstrate type inference: call printArray and contains
         //  WITHOUT explicitly specifying the type parameter (i.e., just call
         //  printArray(myArray) instead of GenericMethods.<String>printArray(myArray)).
         //  Add a comment explaining that the compiler infers T from the arguments.
+        Integer[] myArr = {1,2,4,5,10,11,19};
+        // The compiler infers T from the argument's declaration type at compile time:
+        // myArr is Integer[], so T = Integer. No need to write GenericMethods.<Integer>printArray(myArr).        printArray(myArr);
+        printArray(myArr);
+
 
     }
 }
